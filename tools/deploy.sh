@@ -64,7 +64,7 @@ for target in "${hosts[@]}"; do
 
     if ! ssh "$target" "$PRE"'
         command -v pipx >/dev/null || { echo "pipx is not installed on this host (apt install pipx | pacman -S pipx | dnf install pipx)" >&2; exit 1; }
-        pipx install --force --quiet '"$(q "$SOURCE")"' >/dev/null
+        pipx install --force '"$(q "$SOURCE")"' >/dev/null
         lsftpd adduser "$USER" --root "$HOME" --authorized-key -' < "$PUBKEY"; then
         echo "    install failed on $target" >&2; failed+=("$target"); continue
     fi
