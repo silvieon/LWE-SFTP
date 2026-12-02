@@ -34,8 +34,13 @@ pipx install "git+https://github.com/silvieon/LWE-SFTP"
 * From a local checkout instead: `pipx install .`, or `pip install -e '.[test]'` in a venv for development.
 * For every account on the machine (pipx ≥ 1.5): `sudo pipx install --global "git+https://github.com/silvieon/LWE-SFTP"`.
 
-You need an Ed25519 key. Your existing `~/.ssh/id_ed25519` is used automatically. If you don't
-have one: `ssh-keygen -t ed25519`.
+You need an Ed25519 key. `~/.lwe-sftp/id_ed25519` is used if it exists, otherwise your existing
+`~/.ssh/id_ed25519`. If you have neither: `ssh-keygen -t ed25519`.
+
+**Windows** clients install the same way (`pipx`, or `py -m pip install --user "git+https://github.com/silvieon/LWE-SFTP"`),
+but `lscp` can't take absolute local paths like `C:\f` yet. Don't run `lsftpd` on Windows: a
+path-handling bug there lets users escape their root (see [tools/nettest/README.md](tools/nettest/README.md)).
+Servers are Linux-only for now, and `install-service`/`deploy.sh` assume systemd.
 
 ### On your servers: the one-command way
 
